@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mexican Spanish Verb Tenses</title>
+<meta name="claude:search" content="Interactive chart of Spanish verb tenses laid out like a classic conjugation poster: indicative, subjunctive, imperative and non-personal forms from past to future. Click any tense card to read an English explanation and practice with unlimited generated exercises: conjugate, fill the blank, multiple choice, match and translate. Mexican Spanish, dark neon Your Mexican Friend style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout idea: poster-style 8-column tense chart on desktop, stacked card grid on small screens; tense detail opens in a modal. */
+:root{
+  --bg:#070019;--bg2:#0d0026;--bg3:#130030;--bg4:#1a003a;
+  --mag:#ff2bbf;--cyan:#37d7ff;--lime:#b6f542;--gold:#ffd166;--orange:#ff8c42;
+  --text:#e8d9ff;--muted:#a08cba;--muted2:#3d2555;--good:#34eca0;--bad:#ff6b6b;
+  --display:'Syne',sans-serif;--font:'DM Sans',sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.5;min-height:100%;padding-bottom:50px}
+body.noscroll{overflow:hidden}
+button{font-family:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* ---------- header ---------- */
+.site-header{background:linear-gradient(160deg,#08001c 0%,#140030 100%);border-bottom:1px solid rgba(255,43,191,.14);padding:18px max(20px,env(safe-area-inset-left,0px)) 14px}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.header-left{display:flex;align-items:center;gap:14px}
+.ymf-logo{display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:radial-gradient(ellipse at 40% 30%,#1a0045 0%,#08001a 100%);flex-shrink:0;position:relative;box-shadow:0 0 0 1.5px rgba(55,215,255,.25),0 0 18px rgba(255,43,191,.2)}
+.ymf-logo::before{content:'';position:absolute;inset:0;border-radius:16px;background:radial-gradient(ellipse at 50% 50%,rgba(100,40,180,.4),transparent 70%)}
+.ymf-logo-text{font-family:var(--display);font-size:1.15rem;font-weight:900;letter-spacing:.05em;position:relative;z-index:1;color:#ff2bbf;text-shadow:-1px -1px 0 #37d7ff,1px -1px 0 #37d7ff,-1px 1px 0 #37d7ff,1px 1px 0 #37d7ff,0 0 12px rgba(255,43,191,.9),0 0 24px rgba(255,43,191,.5)}
+.brand{font-family:var(--display);font-size:.72rem;font-weight:900;color:var(--mag);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.h1{font-family:var(--display);font-size:1.6rem;font-weight:900;color:#fff;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.h1 em{font-style:normal;color:var(--cyan)}
+.badge{font-family:var(--display);font-size:.65rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:20px;border:1px solid rgba(182,245,66,.3);background:rgba(182,245,66,.1);color:var(--lime);white-space:nowrap}
+
+/* ---------- page ---------- */
+.wrap{max-width:1400px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar p{font-size:.85rem;color:var(--muted);max-width:620px}
+.btn{font-family:var(--display);font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:9px 18px;border-radius:10px;border:1px solid;cursor:pointer;transition:.13s}
+.btn-primary{background:linear-gradient(135deg,var(--mag),#a855f7);border-color:transparent;color:#fff;box-shadow:0 0 18px rgba(255,43,191,.3)}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-ghost{background:transparent;border-color:var(--muted2);color:var(--muted)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);color:var(--text)}
+.btn-solid{background:var(--gc,var(--mag));border-color:var(--gc,var(--mag));color:#08001a}
+.btn-solid:hover{filter:brightness(1.12)}
+
+.pron{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;padding:12px 14px;background:var(--bg2);border:1px solid rgba(168,85,247,.35);border-radius:12px;align-items:stretch}
+.pron-title{font-family:var(--display);font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);flex:1 0 100%}
+.pchip{background:var(--bg3);border-radius:9px;padding:6px 12px;border:1px solid rgba(255,255,255,.06);min-width:120px}
+.pchip b{display:block;font-family:var(--display);font-size:.9rem;color:#fff}
+.pchip span{font-size:.75rem;color:var(--muted)}
+.pnote{flex:1 0 100%;font-size:.75rem;color:var(--muted)}
+
+/* ---------- map ---------- */
+.g-ind{--gc:#37d7ff;--gcs:rgba(55,215,255,.18)}
+.g-sub{--gc:#ff8c42;--gcs:rgba(255,140,66,.18)}
+.g-imp{--gc:#ff2bbf;--gcs:rgba(255,43,191,.18)}
+.g-np{--gc:#b6f542;--gcs:rgba(182,245,66,.16)}
+.mapwrap{display:none}
+.map{width:100%;height:auto;display:block}
+.zt{font-family:var(--display);font-weight:900;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+.zd{font-size:11.5px;fill:var(--muted)}
+.ax{font-family:var(--display);font-weight:800;font-size:11px;letter-spacing:.18em;fill:var(--cyan)}
+.cap{font-size:10px;letter-spacing:.12em;text-transform:uppercase;fill:var(--muted);text-anchor:middle}
+.rowl{font-family:var(--display);font-weight:800;font-size:9.5px;letter-spacing:.2em;fill:var(--muted);text-anchor:middle}
+.node{cursor:pointer;outline:none;transition:transform .15s}
+.node:hover,.node:focus-visible{transform:translateY(-3px)}
+.nb{fill:var(--bg3);stroke-width:1.7;transition:fill .15s,stroke-width .15s}
+.node:hover .nb,.node:focus-visible .nb{fill:var(--bg4);stroke-width:2.8}
+.node:focus-visible .nb{stroke:#fff!important}
+.nn{font-family:var(--display);font-weight:800;font-size:12px;fill:#fff;text-anchor:middle}
+.nph{font-family:var(--display);font-weight:900;font-size:14px;text-anchor:middle}
+.ne{font-size:10.5px;fill:var(--muted);font-style:italic;text-anchor:middle}
+.pill-t{font-family:var(--font);font-weight:700;font-size:10.5px;text-anchor:middle}
+.maplegend{font-size:.78rem;color:var(--muted);margin-top:10px;max-width:920px}
+.lanes{display:block}
+.lane{margin-bottom:20px}
+.lane h3{font-family:var(--display);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gc);padding-bottom:6px;border-bottom:1px solid var(--gcs);margin-bottom:6px}
+.lane p{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lcard{background:var(--bg2);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--gc);border-radius:11px;padding:10px 12px;cursor:pointer;transition:.15s}
+.lcard:hover{border-color:var(--gc);background:var(--bg3)}
+.lcard b{display:block;font-family:var(--display);font-size:.8rem;color:#fff;line-height:1.2}
+.lcard .lp{font-family:var(--display);font-weight:900;color:var(--gc);font-size:.92rem;margin-top:4px}
+.lcard .le{font-size:.72rem;color:var(--muted);font-style:italic}
+@media (min-width:1000px){.mapwrap{display:block}.lanes{display:none}}
+
+/* shared with the lesson window */
+.ctag{display:block;font-family:var(--display);font-size:.55rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gc);opacity:.85;margin-bottom:2px}
+table.mini{border-collapse:collapse;width:100%}
+.mini th{font-family:var(--display);font-weight:900;font-size:.7rem;color:var(--gc);text-align:left;border-bottom:1px solid var(--gcs);padding:2px 14px 4px 0}
+.mini td{font-size:.86rem;padding:3px 14px 3px 0;white-space:nowrap;color:var(--text)}
+.mini td.k{color:var(--muted)}
+.lbl{font-size:.8rem;color:var(--muted);margin-bottom:4px}
+ul.endl{list-style:none;display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+ul.endl li{font-size:.88rem;color:var(--text);font-weight:600}
+.ends{background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:12px 15px;overflow-x:auto}
+.info{background:rgba(55,215,255,.08);border:1px solid rgba(55,215,255,.25);border-radius:11px;padding:11px 14px;font-size:.84rem;line-height:1.55;color:var(--text)}
+.info b{display:block;font-family:var(--display);color:var(--cyan);font-size:.78rem;margin-bottom:3px}
+
+/* ---------- modal ---------- */
+.ov{position:fixed;inset:0;background:rgba(5,0,18,.84);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.ov.open{display:flex}
+.panel{width:min(940px,100%);max-height:calc(100dvh - 32px);background:var(--bg2);border:1px solid rgba(255,255,255,.1);border-top:3px solid var(--gc);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.65),0 0 40px var(--gcs)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 12px;background:linear-gradient(180deg,var(--gcs),transparent);flex-shrink:0}
+.ph-t .ctag{font-size:.6rem}
+.ph-name{font-family:var(--display);font-size:1.5rem;font-weight:900;color:#fff;line-height:1.1}
+.ph-es{font-size:.82rem;color:var(--muted)}
+.ph-btns{display:flex;gap:6px;flex-shrink:0}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--muted2);background:transparent;cursor:pointer;font-size:1.05rem;color:var(--text);transition:.13s}
+.ib:hover{border-color:var(--gc);color:var(--gc)}
+.mtabs{display:flex;gap:6px;padding:0 20px 12px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.mtabs::-webkit-scrollbar{display:none}
+.mt{font-family:var(--display);font-size:.64rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:6px 14px;border-radius:20px;border:1px solid var(--muted2);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.13s}
+.mt:hover{color:var(--text)}
+.mt.on{border-color:var(--gc);color:var(--gc);background:rgba(255,255,255,.05)}
+.pb{overflow-y:auto;min-height:0;flex:1;padding:6px 20px 24px;border-top:1px solid rgba(255,255,255,.06)}
+
+.st{font-family:var(--display);font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 0 9px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.ibox{background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:13px 15px}
+.ibox h4{font-family:var(--display);font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--gc);margin-bottom:5px}
+.ibox p,.ibox div{font-size:.86rem;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;font-weight:600;padding:3px 11px;border-radius:20px;background:var(--bg3);border:1px solid rgba(255,255,255,.1)}
+.ex{background:var(--bg3);border-left:3px solid var(--gc);border-radius:10px;padding:11px 14px;margin-bottom:8px}
+.ex-es{font-family:var(--display);font-weight:900;color:#fff;font-size:.98rem}
+.ex-es em{font-style:normal;color:var(--gc)}
+.ex-en{font-size:.82rem;color:var(--muted);font-style:italic}
+.tw{overflow-x:auto;border:1px solid rgba(255,255,255,.07);border-radius:11px}
+table.conj{border-collapse:collapse;width:100%;min-width:480px}
+.conj th{font-family:var(--display);font-size:.64rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--gc);text-align:left;padding:9px 12px;background:var(--bg3)}
+.conj td{padding:8px 12px;font-size:.88rem;border-top:1px solid rgba(255,255,255,.05)}
+.conj td:first-child{color:var(--muted);width:24%}
+.conj td+td{font-family:var(--display);font-weight:900;color:#fff}
+.irreg{background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:12px 15px;font-size:.84rem;line-height:1.75}
+.irreg b{color:var(--gc)}
+
+/* exercises */
+.xhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.score{font-family:var(--display);font-weight:900;font-size:.82rem;color:var(--good)}
+.tog{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted);cursor:pointer}
+.tog input{accent-color:var(--gc)}
+.cj{background:var(--bg3);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px 20px;text-align:center}
+.cj-tag{font-family:var(--display);font-size:.68rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--gc)}
+.cj-tag b{color:#fff}
+.cj-verb{font-family:var(--display);font-size:2rem;font-weight:900;color:#fff;margin:8px 0 2px;letter-spacing:-.01em}
+.cj-en{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.cj-hint{font-size:.74rem;color:var(--muted);min-height:1.1em;margin-bottom:10px}
+.cj-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.inp{font-family:var(--display);font-weight:900;font-size:1rem;background:var(--bg);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;padding:10px 14px;outline:0;transition:.15s}
+.inp:focus{border-color:var(--gc);box-shadow:0 0 0 3px var(--gcs)}
+.inp.ok{border-color:var(--good);background:rgba(52,236,160,.08);color:var(--good)}
+.inp.no{border-color:var(--bad);background:rgba(255,107,107,.08);color:var(--bad)}
+.inp.ac{border-color:var(--gold);background:rgba(255,209,102,.08);color:var(--gold)}
+.cj .inp{width:min(280px,100%);text-align:center}
+.fb{min-height:1.5em;margin-top:12px;font-size:.88rem;font-weight:600}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}.fb.ac{color:var(--gold)}
+.fq{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.fq:last-of-type{border-bottom:0}
+.fl{font-size:.95rem;line-height:2.2}
+.fl .inp{font-size:.88rem;padding:5px 10px;width:150px;margin:0 3px}
+.fl .v{color:var(--muted);font-size:.82rem}
+.fs{font-size:.8rem;color:var(--muted);font-style:italic}
+.fa{font-size:.8rem;color:var(--good);margin-top:3px}
+.mq{padding:12px 0 6px}
+.mq-q{font-size:.92rem;margin-bottom:8px;line-height:1.55}
+.mq-q b{color:#fff}
+.mopts{display:flex;flex-direction:column;gap:6px}
+.mo{text-align:left;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:10px;background:var(--bg3);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.13s}
+.mo:hover:not(:disabled){background:var(--bg4);border-color:rgba(255,255,255,.2)}
+.mo.ok{border-color:var(--good);background:rgba(52,236,160,.1);color:var(--good)}
+.mo.no{border-color:var(--bad);background:rgba(255,107,107,.09);color:var(--bad)}
+.mo:disabled{cursor:default}
+.mq-tag{font-size:.64rem;font-family:var(--display);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--gc);margin-bottom:3px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.mh{font-family:var(--display);font-size:.6rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.mchip{background:var(--bg3);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:.86rem;font-weight:600;cursor:pointer;transition:.13s;user-select:none;width:100%;text-align:left}
+.mchip:hover:not(.done){border-color:rgba(255,255,255,.25);background:var(--bg4)}
+.mchip.sel{border-color:var(--gc);background:var(--gcs);color:#fff}
+.mchip.done{border-color:var(--good);background:rgba(52,236,160,.09);color:var(--good);cursor:default}
+.mchip.bad{border-color:var(--bad);background:rgba(255,107,107,.09);animation:shake .28s}
+@keyframes shake{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+.tq{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.tq:last-of-type{border-bottom:0}
+.tq-p{font-size:.95rem;margin-bottom:8px}
+.tq-p b{color:var(--gold)}
+textarea.inp{width:100%;font-family:var(--font);font-weight:500;font-size:.92rem;min-height:56px;resize:vertical}
+.ans{display:none;margin-top:8px;padding:10px 14px;background:rgba(52,236,160,.08);border:1px solid rgba(52,236,160,.25);border-radius:10px;font-size:.9rem;color:var(--good)}
+.ans.show{display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.small{font-size:.76rem;color:var(--muted)}
+
+@media (max-width:640px){
+  .ov{padding:0;align-items:flex-end}
+  .panel{max-height:100dvh;height:100dvh;border-radius:0;border-top-width:3px}
+  .mcols{gap:8px}
+  .h1{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="ymf-logo"><span class="ymf-logo-text">YMF</span></div>
+      <div>
+        <div class="brand">YMF · Grammar</div>
+        <div class="h1">Spanish Verb <em>Tenses</em></div>
+      </div>
+    </div>
+    <div class="badge">Mexican Spanish</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="toolbar">
+    <p>Click any tense on the map to read how it works and practice it. Every exercise generates new questions, so you can keep going as long as you like.</p>
+    <button class="btn btn-primary" id="mixBtn" type="button">Mixed practice</button>
+  </div>
+
+  <div class="pron" aria-label="Personal pronouns">
+    <div class="pron-title">Personal pronouns</div>
+    <div class="pchip"><b>yo</b><span>1st singular · I</span></div>
+    <div class="pchip"><b>tú</b><span>2nd singular · you</span></div>
+    <div class="pchip"><b>él / ella / usted</b><span>3rd singular · he / she / you (formal)</span></div>
+    <div class="pchip"><b>nosotros</b><span>1st plural · we</span></div>
+    <div class="pchip"><b>ellos / ustedes</b><span>3rd plural · they / you all</span></div>
+    <div class="pnote">Mexican Spanish uses <b>ustedes</b> for every plural "you". There is no vosotros form to learn.</div>
+  </div>
+
+  <div class="mapwrap">
+    <svg id="map" class="map" viewBox="0 46 1200 714" role="group" aria-label="Map of Spanish verb tenses"></svg>
+    <p class="maplegend">Every example is <b>hablar</b> (to speak) with <b>yo</b>. Arrows follow time. Pills show the form of <b>haber</b> that turns a simple tense into its perfect twin.</p>
+  </div>
+  <div class="lanes" id="lanes"></div>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="phName">
+  <div class="panel" id="panel">
+    <div class="ph">
+      <div class="ph-t">
+        <span class="ctag" id="phTag"></span>
+        <div class="ph-name" id="phName"></div>
+        <div class="ph-es" id="phEs"></div>
+      </div>
+      <div class="ph-btns">
+        <button class="ib" id="prevB" type="button" aria-label="Previous tense">&#8592;</button>
+        <button class="ib" id="nextB" type="button" aria-label="Next tense">&#8594;</button>
+        <button class="ib" id="closeB" type="button" aria-label="Close">&#10005;</button>
+      </div>
+    </div>
+    <div class="mtabs" id="mtabs"></div>
+    <div class="pb" id="pbody"></div>
+  </div>
+</div>
+
+<script>
+/*==DATA START==*/
+const P5=['yo','tú','él / ella / usted','nosotros','ellos / ustedes'];
+const PIMP=['tú (+)','tú (−)','usted','ustedes'];
+const E={
+  pres:{ar:['o','as','a','amos','an'],er:['o','es','e','emos','en'],ir:['o','es','e','imos','en']},
+  pret:{ar:['é','aste','ó','amos','aron'],er:['í','iste','ió','imos','ieron'],ir:['í','iste','ió','imos','ieron']},
+  impf:{ar:['aba','abas','aba','ábamos','aban'],er:['ía','ías','ía','íamos','ían'],ir:['ía','ías','ía','íamos','ían']},
+  subj:{ar:['e','es','e','emos','en'],er:['a','as','a','amos','an'],ir:['a','as','a','amos','an']}
+};
+const HAB={
+  pres:['he','has','ha','hemos','han'],
+  impf:['había','habías','había','habíamos','habían'],
+  pret:['hube','hubiste','hubo','hubimos','hubieron'],
+  fut:['habré','habrás','habrá','habremos','habrán'],
+  cond:['habría','habrías','habría','habríamos','habrían'],
+  subj:['haya','hayas','haya','hayamos','hayan'],
+  subjimp:['hubiera','hubieras','hubiera','hubiéramos','hubieran']
+};
+const V={};
+function def(inf,en,o){V[inf]=Object.assign({inf:inf,en:en},o||{});}
+def('hablar','to speak');def('trabajar','to work');
+def('llegar','to arrive',{pret:['llegué','llegaste','llegó','llegamos','llegaron'],subj:['llegue','llegues','llegue','lleguemos','lleguen']});
+def('jugar','to play',{pres:['juego','juegas','juega','jugamos','juegan'],pret:['jugué','jugaste','jugó','jugamos','jugaron'],subj:['juegue','juegues','juegue','juguemos','jueguen']});
+def('comer','to eat');def('vivir','to live');
+def('escribir','to write',{part:'escrito'});def('abrir','to open',{part:'abierto'});
+def('ser','to be (identity)',{pres:['soy','eres','es','somos','son'],pret:['fui','fuiste','fue','fuimos','fueron'],impf:['era','eras','era','éramos','eran'],subj:['sea','seas','sea','seamos','sean'],impTu:'sé'});
+def('ir','to go',{pres:['voy','vas','va','vamos','van'],pret:['fui','fuiste','fue','fuimos','fueron'],impf:['iba','ibas','iba','íbamos','iban'],subj:['vaya','vayas','vaya','vayamos','vayan'],ger:'yendo',impTu:'ve'});
+def('tener','to have',{pres:['tengo','tienes','tiene','tenemos','tienen'],pret:['tuve','tuviste','tuvo','tuvimos','tuvieron'],subj:['tenga','tengas','tenga','tengamos','tengan'],fut:'tendr',impTu:'ten'});
+def('hacer','to do / make',{pres:['hago','haces','hace','hacemos','hacen'],pret:['hice','hiciste','hizo','hicimos','hicieron'],subj:['haga','hagas','haga','hagamos','hagan'],fut:'har',part:'hecho',impTu:'haz'});
+def('poder','to be able to',{pres:['puedo','puedes','puede','podemos','pueden'],pret:['pude','pudiste','pudo','pudimos','pudieron'],subj:['pueda','puedas','pueda','podamos','puedan'],fut:'podr',ger:'pudiendo'});
+def('querer','to want',{pres:['quiero','quieres','quiere','queremos','quieren'],pret:['quise','quisiste','quiso','quisimos','quisieron'],subj:['quiera','quieras','quiera','queramos','quieran'],fut:'querr'});
+def('decir','to say / tell',{pres:['digo','dices','dice','decimos','dicen'],pret:['dije','dijiste','dijo','dijimos','dijeron'],subj:['diga','digas','diga','digamos','digan'],fut:'dir',part:'dicho',ger:'diciendo',impTu:'di'});
+def('venir','to come',{pres:['vengo','vienes','viene','venimos','vienen'],pret:['vine','viniste','vino','vinimos','vinieron'],subj:['venga','vengas','venga','vengamos','vengan'],fut:'vendr',ger:'viniendo',impTu:'ven'});
+def('dar','to give',{pres:['doy','das','da','damos','dan'],pret:['di','diste','dio','dimos','dieron'],subj:['dé','des','dé','demos','den'],impTu:'da'});
+def('ver','to see',{pres:['veo','ves','ve','vemos','ven'],pret:['vi','viste','vio','vimos','vieron'],impf:['veía','veías','veía','veíamos','veían'],subj:['vea','veas','vea','veamos','vean'],part:'visto',impTu:'ve'});
+def('estar','to be (state / place)',{pres:['estoy','estás','está','estamos','están'],pret:['estuve','estuviste','estuvo','estuvimos','estuvieron'],subj:['esté','estés','esté','estemos','estén'],impTu:'está'});
+def('saber','to know (facts)',{pres:['sé','sabes','sabe','sabemos','saben'],pret:['supe','supiste','supo','supimos','supieron'],subj:['sepa','sepas','sepa','sepamos','sepan'],fut:'sabr'});
+def('poner','to put',{pres:['pongo','pones','pone','ponemos','ponen'],pret:['puse','pusiste','puso','pusimos','pusieron'],subj:['ponga','pongas','ponga','pongamos','pongan'],fut:'pondr',part:'puesto',impTu:'pon'});
+def('salir','to leave / go out',{pres:['salgo','sales','sale','salimos','salen'],subj:['salga','salgas','salga','salgamos','salgan'],fut:'saldr',impTu:'sal'});
+def('dormir','to sleep',{pres:['duermo','duermes','duerme','dormimos','duermen'],pret:['dormí','dormiste','durmió','dormimos','durmieron'],subj:['duerma','duermas','duerma','durmamos','duerman'],ger:'durmiendo'});
+def('pedir','to ask for / order',{pres:['pido','pides','pide','pedimos','piden'],pret:['pedí','pediste','pidió','pedimos','pidieron'],subj:['pida','pidas','pida','pidamos','pidan'],ger:'pidiendo'});
+def('volver','to return',{pres:['vuelvo','vuelves','vuelve','volvemos','vuelven'],subj:['vuelva','vuelvas','vuelva','volvamos','vuelvan'],part:'vuelto'});
+
+function F(k){
+  const v=V[k];if(v._f)return v._f;
+  const t=k.slice(-2),s=k.slice(0,-2);
+  const mk=function(a){return a.map(function(e){return s+e;});};
+  const f={
+    inf:k,
+    pres:v.pres||mk(E.pres[t]),
+    pret:v.pret||mk(E.pret[t]),
+    impf:v.impf||mk(E.impf[t]),
+    subj:v.subj||mk(E.subj[t]),
+    fut:v.fut||k,
+    part:v.part||(s+(t==='ar'?'ado':'ido')),
+    ger:v.ger||(s+(t==='ar'?'ando':'iendo'))
+  };
+  f.impTu=v.impTu||f.pres[2];
+  v._f=f;return f;
+}
+function acc(s){return s.replace(/([aeiou])([^aeiou]*)$/,function(m,a,r){return {a:'á',e:'é',i:'í',o:'ó',u:'ú'}[a]+r;});}
+function subjImp(f,p){
+  const b=f.pret[4].slice(0,-3);
+  return p===3?acc(b)+'ramos':b+['ra','ras','ra','','ran'][p];
+}
+function gen(tid,vk,p){
+  const f=F(vk);
+  switch(tid){
+    case 'present':return f.pres[p];
+    case 'preterite':return f.pret[p];
+    case 'imperfect':return f.impf[p];
+    case 'future':return f.fut+['é','ás','á','emos','án'][p];
+    case 'conditional':return f.fut+['ía','ías','ía','íamos','ían'][p];
+    case 'present-perfect':return HAB.pres[p]+' '+f.part;
+    case 'pluperfect':return HAB.impf[p]+' '+f.part;
+    case 'pret-perfect':return HAB.pret[p]+' '+f.part;
+    case 'cond-perfect':return HAB.cond[p]+' '+f.part;
+    case 'fut-perfect':return HAB.fut[p]+' '+f.part;
+    case 'subj-present':return f.subj[p];
+    case 'subj-imperfect':return subjImp(f,p);
+    case 'subj-pres-perfect':return HAB.subj[p]+' '+f.part;
+    case 'subj-pluperfect':return HAB.subjimp[p]+' '+f.part;
+    case 'imperative':return [f.impTu,'no '+f.subj[1],f.subj[2],f.subj[4]][p];
+    case 'participle':return f.part;
+    case 'infinitive':return f.inf;
+    case 'gerund':return f.ger;
+  }
+}
+
+const NOTE_HABER='Haber (the auxiliary) is not tener. Compare "Tengo un perro" (I have a dog) with "He comido" (I have eaten). On its own, haber means "there is / there are": hay.';
+const TS=[
+{id:'present',g:'ind',name:'Present',es:'Presente',c:'5',r:'2 / span 2',per:P5,m4:'tener',
+ card:{t:'e3',cols:[['-ar',E.pres.ar],['-er',E.pres.er],['-ir',E.pres.ir]]},
+ yo:'Yo hablo',yoEn:'I speak',
+ cn:'<b>irregular yo:</b> tengo, hago, pongo, salgo, vengo, digo, voy, soy, sé, doy, veo<br><b>stem changers:</b> e→ie (quiero), o→ue (puedo), e→i (pido)',
+ when:'Right now, habits and routines, general truths, and plans for the near future.',
+ idea:'One form covers "I speak", "I do speak" and "I am speaking". In everyday Mexican Spanish it often replaces the future too: "Mañana voy al doctor."',
+ form:'Drop -ar / -er / -ir and add the present endings. Many very common verbs are irregular in the yo form or change their stem.',
+ tip:'Mexico uses "ustedes" for all plural "you", so you only need five forms per verb.',
+ sig:['ahora','hoy','todos los días','siempre','normalmente','mañana (near plans)'],
+ irreg:'<b>Irregular yo:</b> tengo, vengo, hago, pongo, salgo, digo, voy, soy, sé, doy, veo, estoy<br><b>Stem changers:</b> e→ie (querer: quiero), o→ue (poder: puedo), e→i (pedir: pido), u→ue (jugar: juego)<br><b>Fully irregular:</b> ser (soy, eres, es…), ir (voy, vas, va…), estar (estoy, estás, está…)',
+ fr:[['I speak Spanish every day.','Yo ','hablar',0,' español todos los días.'],['You eat tacos on Fridays.','Tú ','comer',1,' tacos los viernes.'],['She lives in Mexico City.','Ella ','vivir',2,' en la Ciudad de México.'],['We have a lot of work.','Nosotros ','tener',3,' mucho trabajo.'],['They want to come to the party.','Ellos ','querer',4,' venir a la fiesta.']],
+ q:[['Which sentence uses the present tense to talk about the near future?','Mañana voy al doctor.','Ayer fui al doctor.','Iba al doctor cada mes.','Habré ido al doctor.'],['Which verb has an irregular yo form in the present?','tener (tengo)','hablar (hablo)','comer (como)','vivir (vivo)']]},
+{id:'preterite',g:'ind',name:'Preterite',es:'Pretérito',c:'3',r:'2',per:P5,m4:'ir',
+ card:{t:'e2',cols:[['-ar',E.pret.ar],['-er / -ir',E.pret.er]]},
+ yo:'Yo hablé',yoEn:'I spoke',
+ cn:'<b>irregular:</b> andar, conducir, dar, decir, estar, hacer, ir, poner, poder, querer, saber, ser, tener, traer, venir, ver',
+ when:'Completed actions in the past: a single event, a sequence of events, or an action with a clear start or end.',
+ idea:'Think "snapshot". It answers "what happened?": Ayer fui al mercado y compré fruta.',
+ form:'-ar: -é, -aste, -ó, -amos, -aron. -er / -ir: -í, -iste, -ió, -imos, -ieron. Many irregulars use a special stem: tuv-, estuv-, hic-, pud-, pus-, quis-, sup-, vin-, dij-.',
+ tip:'This is the everyday past tense in Mexico, even for things that just happened: "Ya comí", "Ya llegué".',
+ sig:['ayer','anoche','la semana pasada','el año pasado','hace dos días','de repente','una vez'],
+ irreg:'<b>Ser and ir share forms:</b> fui, fuiste, fue, fuimos, fueron<br><b>Irregular stems:</b> tener → tuv-, estar → estuv-, hacer → hic- (hizo), poder → pud-, poner → pus-, querer → quis-, saber → sup-, venir → vin-, decir → dij- (dijeron, no -ieron)<br><b>Stem changers in 3rd person (-ir verbs):</b> dormir → durmió, durmieron; pedir → pidió, pidieron<br><b>Spelling:</b> llegar → llegué, jugar → jugué',
+ fr:[['Yesterday I went to the market.','Ayer yo ','ir',0,' al mercado.'],['You ate pozole last night.','Anoche tú ','comer',1,' pozole.'],['She told the truth.','Ella ','decir',2,' la verdad.'],['We were at the party all night.','Nosotros ','estar',3,' en la fiesta toda la noche.'],['They came early.','Ellos ','venir',4,' temprano.'],['I could not sleep.','Yo no ','poder',0,' dormir.']],
+ q:[['Which sentence describes a single, completed event?','Ayer comí pozole.','Siempre comía pozole.','Voy a comer pozole.','Comería pozole.'],['In the preterite, ser and ir have…','the same forms (fui, fuiste, fue…)','different forms','no preterite at all','regular endings']]},
+{id:'imperfect',g:'ind',name:'Imperfect',es:'Imperfecto',c:'3',r:'3',per:P5,m4:'ser',
+ card:{t:'e2',cols:[['-ar',E.impf.ar],['-er / -ir',E.impf.er]]},
+ yo:'Yo hablaba',yoEn:'I used to speak · I was speaking',
+ cn:'<b>only three irregulars:</b> ir→iba, ser→era, ver→veía',
+ when:'Habits and repeated actions in the past, descriptions, ongoing actions, age, time and weather in the past.',
+ idea:'Think "movie background". It sets the scene, and the preterite is what interrupts it: Dormía cuando sonó el teléfono.',
+ form:'-ar: -aba, -abas, -aba, -ábamos, -aban. -er / -ir: -ía, -ías, -ía, -íamos, -ían. Only ser, ir and ver are irregular.',
+ tip:'It translates as "used to + verb" or "was / were + -ing".',
+ sig:['siempre','todos los días','cuando era niño','mientras','a menudo','de pequeño','cada verano'],
+ irreg:'<b>ser:</b> era, eras, era, éramos, eran<br><b>ir:</b> iba, ibas, iba, íbamos, iban<br><b>ver:</b> veía, veías, veía, veíamos, veían',
+ fr:[['As a kid, I used to play soccer in the street.','De niño, yo ','jugar',0,' fútbol en la calle.'],['You were always tired.','Tú siempre ','estar',1,' cansado.'],['She worked at a bank.','Ella ','trabajar',2,' en un banco.'],['Every summer we went to the beach.','Cada verano nosotros ','ir',3,' a la playa.'],['They used to watch cartoons on Saturdays.','Ellos ','ver',4,' caricaturas los sábados.']],
+ q:[['Which signal word usually points to the imperfect?','siempre (always)','ayer (yesterday)','de repente (suddenly)','anoche (last night)'],['Which verbs are the only irregular ones in the imperfect?','ser, ir, ver','ser, estar, tener','ir, venir, dar','hacer, decir, poner']]},
+{id:'future',g:'ind',name:'Future',es:'Futuro',c:'8',r:'2 / span 2',per:P5,m4:'tener',
+ card:{t:'add',label:'add to the infinitive:',arr:['é','ás','á','emos','án']},
+ yo:'Yo hablaré',yoEn:'I will speak',
+ cn:'<b>irregular stems:</b> caber→cabr-, decir→dir-, haber→habr-, hacer→har-, poder→podr-, poner→pondr-, querer→querr-, saber→sabr-, salir→saldr-, tener→tendr-, valer→valdr-, venir→vendr-',
+ extra:'<div class="info"><b>Also: Yo voy a hablar</b>I am going to speak<br>voy, vas, va, vamos, van + a + infinitive</div>',
+ when:'Things that will happen, predictions, promises, and guesses about the present.',
+ idea:'In casual Mexican speech people mostly say "ir a + infinitive" for plans. The simple future sounds more formal or promise-like, and it also expresses wonder: ¿Dónde estará?',
+ form:'Add -é, -ás, -á, -emos, -án to the full infinitive. A dozen verbs use an irregular stem: tendr-, vendr-, saldr-, pondr-, podr-, sabr-, querr-, har-, dir-.',
+ tip:'Say "Voy a comer" for a plan and "Comeré" for a promise or formal speech.',
+ sig:['mañana','la próxima semana','el año que viene','pronto','algún día'],
+ irreg:'<b>Irregular stems:</b> tener → tendr-, venir → vendr-, salir → saldr-, poner → pondr-, poder → podr-, saber → sabr-, querer → querr-, hacer → har-, decir → dir-<br>The endings never change: tendré, tendrás, tendrá, tendremos, tendrán.',
+ fr:[['Tomorrow I will talk to the boss.','Mañana yo ','hablar',0,' con el jefe.'],['You will have a surprise.','Tú ','tener',1,' una sorpresa.'],['She will come to the wedding.','Ella ','venir',2,' a la boda.'],['We will leave early.','Nosotros ','salir',3,' temprano.'],['They will do the project next week.','Ellos ','hacer',4,' el proyecto la próxima semana.'],['Where could he be? (wondering)','¿Dónde ','estar',2,' él?']],
+ q:[['How do people usually talk about plans in casual Mexican Spanish?','ir a + infinitive (Voy a comer)','the simple future only','the preterite','the conditional'],['What else can the future express?','a guess about the present (¿Dónde estará?)','a past habit','a command','a finished action']]},
+{id:'conditional',g:'ind',name:'Conditional',es:'Condicional',c:'6',r:'2 / span 2',per:P5,m4:'hacer',
+ card:{t:'add',label:'add to the infinitive:',arr:['ía','ías','ía','íamos','ían']},
+ yo:'Yo hablaría',yoEn:'I would speak',
+ cn:'<b>same irregular stems as the future:</b> tendr-, saldr-, podr-, har-, dir-…',
+ when:'What would happen (hypotheticals), polite requests and advice.',
+ idea:'It means "would". It is often the result of an "if" sentence: Si tuviera tiempo, viajaría más. It also softens requests: ¿Podrías ayudarme?',
+ form:'Same stem as the future (infinitive or the irregular stem) plus -ía, -ías, -ía, -íamos, -ían. The endings are the same for -ar, -er and -ir verbs.',
+ tip:'Useful polite phrases: "Me gustaría…", "¿Podrías…?", "Yo que tú, iría".',
+ sig:['si + imperfect subjunctive','me gustaría','yo que tú','en tu lugar'],
+ irreg:'The irregular stems are exactly the future stems: tendría, vendría, saldría, pondría, podría, sabría, querría, haría, diría.',
+ fr:[['I would live on the beach if I could.','Yo ','vivir',0,' en la playa si pudiera.'],['You would be happy here.','Tú ','ser',1,' feliz aquí.'],['She would say no.','Ella ','decir',2,' que no.'],['We would go to the concert.','Nosotros ','ir',3,' al concierto.'],['They would be able to help us.','Ellos ','poder',4,' ayudarnos.']],
+ q:[['Which sentence is a polite request?','¿Podrías ayudarme?','¿Puedes ayudarme ya?','Ayúdame.','Me ayudaste.'],['The conditional is built from…','the infinitive + -ía endings','the preterite stem','the gerund + -ía','the participle + -ía']]},
+{id:'present-perfect',g:'ind',name:'Present Perfect',es:'Pretérito perfecto',c:'4',r:'2 / span 2',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.pres},
+ yo:'Yo he hablado',yoEn:'I have spoken',
+ cn:'<b>irregular participles:</b> hecho, dicho, visto, puesto, vuelto, escrito, abierto, roto, cubierto',
+ when:'Past actions connected to the present: life experience and what has happened so far.',
+ idea:'"Have + participle". It is less frequent in Mexico than in Spain, but very natural with ya, todavía no, nunca and alguna vez.',
+ form:'he, has, ha, hemos, han + past participle. The participle never changes: he comido, hemos comido.',
+ tip:'In Mexico the preterite often replaces it in speech ("¿Ya comiste?"), yet "¿Has estado en Oaxaca?" is perfectly normal.',
+ sig:['ya','todavía no','nunca','alguna vez','últimamente','hasta ahora'],
+ note:NOTE_HABER,
+ irreg:'<b>Irregular participles:</b> hacer → hecho, decir → dicho, ver → visto, poner → puesto, volver → vuelto, escribir → escrito, abrir → abierto, romper → roto',
+ fr:[['I have never eaten mole.','Yo nunca ','comer',0,' mole.'],['Have you seen that movie?','¿Tú ','ver',1,' esa película?'],['She has already written the email.','Ella ya ','escribir',2,' el correo.'],['We have lived here for years.','Nosotros ','vivir',3,' aquí por años.'],['They have not done their homework.','Ellos no ','hacer',4,' la tarea.']],
+ q:[['Which helper verb builds the present perfect?','haber','ser','estar','tener'],['In Mexico, what often replaces the present perfect in everyday speech?','the preterite (¿Ya comiste?)','the future','the imperative','the gerund']]},
+{id:'pluperfect',g:'ind',name:'Pluperfect',es:'Pluscuamperfecto',c:'2',r:'3',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.impf},
+ yo:'Yo había hablado',yoEn:'I had spoken',
+ cn:'',
+ when:'An action that was already finished before another past action or moment.',
+ idea:'"Had + participle", the past before the past: Cuando llegué, ya habían comido.',
+ form:'había, habías, había, habíamos, habían + past participle.',
+ tip:'It is very common in storytelling and with "ya" and "nunca".',
+ sig:['ya','antes de','nunca antes','cuando llegué','todavía no'],
+ note:NOTE_HABER,
+ fr:[['I had already eaten when you arrived.','Yo ya ','comer',0,' cuando llegaste.'],['You had never seen the sea.','Tú nunca ','ver',1,' el mar.'],['She had left before the meeting.','Ella ','salir',2,' antes de la junta.'],['We had already said it twice.','Nosotros ya lo ','decir',3,' dos veces.'],['They had put the keys on the table.','Ellos ','poner',4,' las llaves en la mesa.']],
+ q:[['"Cuando llegué, ya se habían ido." Which happened first?','They left','I arrived','Both at once','Neither'],['The pluperfect is formed with…','haber (imperfect) + participle','haber (present) + participle','estar + gerund','ir a + infinitive']]},
+{id:'pret-perfect',g:'ind',name:'Preterite Perfect',es:'Pretérito anterior',c:'2',r:'2',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.pret},
+ yo:'Yo hube hablado',yoEn:'I had spoken',
+ cn:'<b>literary:</b> not used in spoken language, only in writing.',
+ when:'In literary or formal writing: an action completed immediately before another past action.',
+ idea:'You will meet it in novels and formal texts, almost always after apenas, en cuanto or después de que. In speech, people use the preterite or the pluperfect instead.',
+ form:'hube, hubiste, hubo, hubimos, hubieron + past participle.',
+ tip:'Learn to recognize it, but do not worry about using it in conversation.',
+ sig:['apenas','en cuanto','después de que','cuando (literary)'],
+ note:NOTE_HABER,
+ fr:[['As soon as I had eaten, I left.','Apenas ','comer',0,', salí.'],['When you had spoken, everyone fell silent.','Cuando tú ','hablar',1,', todos callaron.'],['When she had written it, she sent it.','Cuando ella lo ','escribir',2,', lo envió.'],['As soon as we had arrived, we rested.','Apenas nosotros ','llegar',3,', descansamos.'],['When they had done the work, they left.','Cuando ellos ','hacer',4,' el trabajo, se fueron.']],
+ q:[['Where will you mostly find the preterite perfect (hube hablado)?','in literature and formal writing','in everyday conversation','in text messages','in song lyrics only'],['What do speakers normally use instead?','the preterite or the pluperfect','the future','the conditional','the imperative']]},
+{id:'cond-perfect',g:'ind',name:'Conditional Perfect',es:'Condicional perfecto',c:'7',r:'2 / span 2',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.cond},
+ yo:'Yo habría hablado',yoEn:'I would have spoken',
+ cn:'Often follows <b>si hubiera + participle</b>: Si hubiera estudiado, habría pasado.',
+ when:'What would have happened but did not, and regrets about the past.',
+ idea:'"Would have + participle": Habría ido contigo, pero no me avisaste.',
+ form:'habría, habrías, habría, habríamos, habrían + past participle.',
+ tip:'It pairs with the pluperfect subjunctive in "if" sentences: Si hubiera sabido, habría llamado.',
+ sig:['si hubiera…','yo en tu lugar','de haber sabido'],
+ note:NOTE_HABER,
+ fr:[['I would have gone with you.','Yo ','ir',0,' contigo.'],['You would have had more luck.','Tú ','tener',1,' más suerte.'],['She would have said yes.','Ella ','decir',2,' que sí.'],['We would have come earlier.','Nosotros ','venir',3,' más temprano.'],['They would have eaten here.','Ellos ','comer',4,' aquí.']],
+ q:[['"Habría ido" means…','would have gone','will have gone','had gone','was going'],['Which sentence expresses a regret about the past?','Si hubiera estudiado, habría pasado.','Si estudio, paso.','Si estudiara, pasaría.','Estudiaré y pasaré.']]},
+{id:'fut-perfect',g:'ind',name:'Future Perfect',es:'Futuro perfecto',c:'9',r:'2 / span 2',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.fut},
+ yo:'Yo habré hablado',yoEn:'I will have spoken',
+ cn:'',
+ extra:'<div class="info"><b>The verb "haber"</b>On its own it means "there is / there are" and only has a third-person singular: hay (is/are), hubo (was), había, habrá, habría. As an auxiliary it builds every perfect tense.</div>',
+ when:'Actions that will be finished by a future moment, and guesses about what has probably happened.',
+ idea:'"Will have + participle": Para el viernes ya habré terminado. It also guesses: Ya habrá llegado (he has probably arrived).',
+ form:'habré, habrás, habrá, habremos, habrán + past participle.',
+ tip:'It is rare in speech. Guessing with it ("Ya habrá salido") is its most common everyday use.',
+ sig:['para el viernes','antes de que…','ya','cuando llegues'],
+ note:NOTE_HABER,
+ fr:[['By Friday I will have written the report.','Para el viernes yo ya ','escribir',0,' el informe.'],['You will have seen the news.','Tú ya ','ver',1,' las noticias.'],['She has probably arrived already.','Ella ya ','llegar',2,'.'],['By then we will have done everything.','Nosotros ya ','hacer',3,' todo para entonces.'],['They will have come back by noon.','Ellos ya ','volver',4,' para el mediodía.']],
+ q:[['"Para mañana ya habré terminado" means…','By tomorrow I will have finished','Tomorrow I will finish','I had finished','I would finish'],['"Ya habrá llegado" can mean…','He has probably arrived already','He arrived yesterday','He should arrive','He had arrived']]},
+{id:'subj-present',g:'sub',name:'Present Subjunctive',es:'Presente de subjuntivo',c:'5',r:'4 / span 2',per:P5,m4:'ir',
+ card:{t:'e2',cols:[['-ar',E.subj.ar],['-er / -ir',E.subj.er]]},
+ yo:'…que yo hable',yoEn:'…that I speak',
+ cn:'<b>yo form, drop -o, add the opposite vowel.</b> Irregular: dar, estar, haber, ir, saber, ser.',
+ when:'Wishes, requests, doubts, emotions, recommendations and opinions, whenever the subject changes after "que".',
+ idea:'The mood of the unreal and uncertain. Triggers: quiero que, espero que, ojalá, es importante que, dudo que, para que, cuando + future idea.',
+ form:'Take the yo present form, drop -o, and swap the vowel: -ar verbs take -e endings, -er / -ir verbs take -a endings. Irregulars: sea, vaya, dé, esté, sepa, haya.',
+ tip:'"Ojalá" always takes the subjunctive: Ojalá llueva.',
+ sig:['quiero que','espero que','ojalá (que)','es importante que','dudo que','para que'],
+ irreg:'<b>Irregular:</b> ser → sea, ir → vaya, dar → dé, estar → esté, saber → sepa, haber → haya<br><b>Yo-form verbs keep their irregularity:</b> tener → tenga, hacer → haga, venir → venga, salir → salga, decir → diga<br><b>Stem changers:</b> poder → pueda (podamos), dormir → duerma (durmamos), pedir → pida (pidamos)',
+ fr:[['I hope you come to the party.','Espero que tú ','venir',1,' a la fiesta.'],['It is important that she speaks Spanish.','Es importante que ella ','hablar',2,' español.'],['I want us to leave early.','Quiero que nosotros ','salir',3,' temprano.'],['I hope they can come.','Ojalá que ellos ','poder',4,' venir.'],['I need you to be on time.','Necesito que tú ','ser',1,' puntual.'],['I doubt that he knows.','Dudo que él ','saber',2,' la respuesta.']],
+ q:[['Which phrase triggers the subjunctive?','Ojalá que…','Creo que…','Sé que…','Es verdad que…'],['To form the present subjunctive you start from…','the yo present form (drop -o)','the infinitive','the ellos preterite','the tú imperative']]},
+{id:'subj-imperfect',g:'sub',name:'Imperfect Subjunctive',es:'Imperfecto de subjuntivo',c:'3',r:'4 / span 2',per:P5,m4:'tener',
+ card:{t:'add',label:'ellos preterite, drop -ron, add:',arr:['ra','ras','ra','ramos','ran']},
+ yo:'…que yo hablara',yoEn:'…that I spoke',
+ cn:'nosotros takes an accent: habláramos, comiéramos, tuviéramos.',
+ when:'Hypothetical or unlikely situations, wishes and requests in the past, and the "if" part of unlikely conditions.',
+ idea:'It pairs with the conditional: Si tuviera dinero, viajaría. It also follows past triggers: Quería que vinieras.',
+ form:'Take the ellos preterite form, drop -ron and add -ra, -ras, -ra, -ramos (with an accent on the vowel before it), -ran. The -ra form is the standard in Mexico.',
+ tip:'Polite wish: "Quisiera un café" (I would like a coffee).',
+ sig:['si + yo…','quería que','ojalá + past','como si'],
+ irreg:'It inherits every preterite irregularity: tuviera, hiciera, dijera, fuera (ser / ir), estuviera, pudiera, quisiera, supiera, viniera, durmiera, pidiera.',
+ fr:[['If I had time, I would travel.','Si yo ','tener',0,' tiempo, viajaría.'],['I wanted you to tell me the truth.','Quería que tú me ','decir',1,' la verdad.'],['If she were here, she would help.','Si ella ','estar',2,' aquí, ayudaría.'],['If we could, we would go.','Si nosotros ','poder',3,', iríamos.'],['He asked that they do it today.','Pidió que ellos lo ','hacer',4,' hoy.']],
+ q:[['Which sentence has an unlikely "if" clause?','Si tuviera tiempo, viajaría.','Si tengo tiempo, viajo.','Si tuve tiempo, viajé.','Si tendré tiempo, viajaré.'],['"Quisiera un café" is…','a polite wish (I would like a coffee)','a past habit','a command','a future promise']]},
+{id:'subj-pres-perfect',g:'sub',name:'Present Perfect Subjunctive',es:'Pretérito perfecto de subjuntivo',c:'4',r:'4 / span 2',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.subj},
+ yo:'…que yo haya hablado',yoEn:'…that I have spoken',
+ cn:'',
+ when:'A completed action seen from the present, after a subjunctive trigger.',
+ idea:'Espero que hayas llegado bien. Me alegra que hayan venido. Dudo que lo haya hecho.',
+ form:'haya, hayas, haya, hayamos, hayan + past participle.',
+ tip:'Use it when the first verb is in the present and the second action is already finished.',
+ sig:['espero que','me alegra que','dudo que','ojalá','qué bueno que'],
+ note:NOTE_HABER,
+ fr:[['I hope you have arrived safely.','Espero que tú ','llegar',1,' bien.'],['I am glad she has come.','Me alegra que ella ','venir',2,'.'],['I doubt that they have eaten yet.','Dudo que ellos ','comer',4,' ya.'],['I hope I did it right.','Ojalá yo lo ','hacer',0,' bien.'],['It is good that we have seen it.','Qué bueno que nosotros lo ','ver',3,'.']],
+ q:[['"Espero que hayas llegado" means…','I hope you have arrived','I hope you arrive','I hoped you arrived','I hope you will arrive'],['Which auxiliary forms does it use?','haya, hayas, haya…','he, has, ha…','había, habías…','habría, habrías…']]},
+{id:'subj-pluperfect',g:'sub',name:'Pluperfect Subjunctive',es:'Pluscuamperfecto de subjuntivo',c:'2',r:'4 / span 2',per:P5,m4:'hacer',
+ card:{t:'hab',arr:HAB.subjimp},
+ yo:'…que yo hubiera hablado',yoEn:'…that I had spoken',
+ cn:'Alternative: hubiese hablado (less common in Mexico).',
+ when:'Unreal situations in the past: things that did not happen, regrets and "if only" wishes.',
+ idea:'Si hubiera sabido, te habría llamado. Ojalá hubiera estudiado más.',
+ form:'hubiera, hubieras, hubiera, hubiéramos, hubieran + past participle.',
+ tip:'It almost always works as a pair with the conditional perfect: Si hubiera… , habría…',
+ sig:['si hubiera…','ojalá hubiera…','como si hubiera…'],
+ note:NOTE_HABER,
+ fr:[['If I had known, I would have called you.','Si yo lo ','saber',0,', te habría llamado.'],['If you had come, we would have had fun.','Si tú ','venir',1,', nos habríamos divertido.'],['I wish she had said it.','Ojalá ella lo ','decir',2,'.'],['If we had left earlier, we would have arrived on time.','Si nosotros ','salir',3,' antes, habríamos llegado a tiempo.'],['If they had put it there, I would have seen it.','Si ellos lo ','poner',4,' ahí, lo habría visto.']],
+ q:[['"Si hubiera sabido…" talks about…','something that did not happen in the past','something that will happen','a daily habit','a command'],['It usually pairs with…','the conditional perfect (habría + participle)','the future','the present','the imperative']]},
+{id:'imperative',g:'imp',name:'Imperative',es:'Imperativo',c:'7',r:'4 / span 2',per:PIMP,m4:'tener',
+ card:{t:'imp'},
+ yo:'¡Habla!',yoEn:'Speak!',
+ cn:'<b>irregular tú (+):</b> di, haz, ve, pon, sal, sé, ten, ven',
+ when:'Commands, instructions, advice and invitations.',
+ idea:'Affirmative tú is the él / ella present form (habla, come, escribe). Negative tú, and usted / ustedes, use subjunctive forms. Pronouns attach to affirmative commands (dime, siéntate) and go before negative ones (no me digas).',
+ form:'tú (+): él form. tú (−): no + subjunctive tú form. usted: subjunctive usted form. ustedes: subjunctive ustedes form (also used instead of vosotros).',
+ tip:'Add "por favor" to soften a command and to sound natural.',
+ sig:['por favor','¡ándale!','¡no te preocupes!','a ver'],
+ irreg:'<b>Irregular tú (+):</b> decir → di, hacer → haz, ir → ve, poner → pon, salir → sal, ser → sé, tener → ten, venir → ven<br><b>Negative tú is regular subjunctive:</b> no digas, no hagas, no vayas, no pongas, no salgas, no seas, no tengas, no vengas',
+ fr:[['Speak more slowly, please.','','hablar',0,' más despacio, por favor.'],['Don\'t tell him anything!','¡','decir',1,' nada!'],['Come here, please. (formal)','','venir',2,' aquí, por favor.'],['Do your homework. (you all)','','hacer',3,' la tarea.'],['Be careful! (tú)','¡','tener',0,' cuidado!']],
+ q:[['Which tú command is irregular?','ven','habla','come','escribe'],['Negative commands use…','the present subjunctive','the infinitive','the present indicative','the preterite']]},
+{id:'participle',g:'np',name:'Past Participle',es:'Participio',c:'8',r:'4 / span 2',per:[''],m4:'',np:1,
+ card:{t:'kv',rows:[['-ar','-ado'],['-er / -ir','-ido']]},
+ yo:'Hablado',yoEn:'Spoken',
+ cn:'<b>if a vowel precedes the ending, add an accent:</b> leer → leído, traer → traído<br><b>irregular:</b> abrir→abierto, cubrir→cubierto, decir→dicho, escribir→escrito, hacer→hecho, poner→puesto, romper→roto, ver→visto, volver→vuelto',
+ when:'To build every perfect tense with haber, to form the passive, and as an adjective (la puerta cerrada).',
+ idea:'After haber the participle never changes (han comido). As an adjective it agrees in gender and number: casas cerradas.',
+ form:'-ar → -ado, -er / -ir → -ido. About a dozen very common verbs are irregular.',
+ sig:['he…','había…','ser + participle','estar + participle'],
+ irreg:'<b>Irregular:</b> abrir → abierto, cubrir → cubierto, decir → dicho, escribir → escrito, hacer → hecho, poner → puesto, romper → roto, ver → visto, volver → vuelto<br><b>Accent after a strong vowel:</b> leer → leído, oír → oído, traer → traído',
+ fr:[['I have already done the homework.','Ya he ','hacer',0,' la tarea.'],['We have said it many times.','Lo hemos ','decir',0,' muchas veces.'],['She has written a book.','Ella ha ','escribir',0,' un libro.'],['Have you seen my keys?','¿Has ','ver',0,' mis llaves?'],['They have come back home.','Ellos han ','volver',0,' a casa.'],['We have opened the window.','Hemos ','abrir',0,' la ventana.']],
+ q:[['Which participle is irregular?','hecho','hablado','comido','vivido'],['What happens to the participle after haber?','nothing, it never changes (han comido)','it agrees in gender','it adds -s','it adds -a']]},
+{id:'infinitive',g:'np',name:'Infinitive',es:'Infinitivo',c:'9',r:'4',per:[''],m4:'',np:1,
+ card:{t:'kv',rows:[['-ar','hablar'],['-er','comer'],['-ir','vivir']]},
+ yo:'Hablar',yoEn:'To speak',
+ cn:'',
+ when:'The dictionary form. It follows other verbs (quiero comer), prepositions (antes de salir), works as a noun (Fumar es malo) and appears in ir a + infinitive.',
+ idea:'Every verb ends in -ar, -er or -ir, and that ending decides which pattern it follows.',
+ form:'Never conjugated. Object pronouns can attach: quiero verlo, voy a decírselo.',
+ sig:['quiero…','necesito…','antes de…','después de…','voy a…','para…'],
+ irreg:'<b>Most common patterns:</b> querer / necesitar / poder / deber + infinitive; ir a + infinitive; tener que + infinitive; acabar de + infinitive (just did).',
+ fr:[['I want to eat tacos.','Quiero ','comer',0,' tacos.'],['We need to talk to the boss.','Necesitamos ','hablar',0,' con el jefe.'],['It is important to sleep well.','Es importante ','dormir',0,' bien.'],['Before leaving, call me.','Antes de ','salir',0,', llámame.'],['Are you going to come?','¿Vas a ','venir',0,'?']],
+ q:[['Which word is an infinitive?','comer','comió','comiendo','comido'],['After a preposition like "antes de", which form is used?','infinitive (antes de salir)','gerund','participle','preterite']]},
+{id:'gerund',g:'np',name:'Present Participle',es:'Gerundio',c:'9',r:'5',per:[''],m4:'',np:1,
+ card:{t:'kv',rows:[['-ar','-ando'],['-er / -ir','-iendo']]},
+ yo:'Hablando',yoEn:'Speaking',
+ cn:'The continuous is formed with <b>estar + present participle</b>.',
+ when:'Ongoing actions with estar, seguir, ir and andar, and to say how something is done.',
+ idea:'"Estar + gerundio" is for what is happening right now: Estoy comiendo. For the near future, use the present or ir a instead.',
+ form:'-ar → -ando, -er / -ir → -iendo. In -ir stem changers: e→i (pidiendo, diciendo) and o→u (durmiendo). After a vowel the i becomes y: leyendo. Irregular: yendo (ir).',
+ sig:['ahora mismo','en este momento','todavía','sigo + gerundio'],
+ irreg:'<b>Stem changers (-ir):</b> pedir → pidiendo, decir → diciendo, dormir → durmiendo, venir → viniendo<br><b>y spelling:</b> leer → leyendo, oír → oyendo, traer → trayendo<br><b>Irregular:</b> ir → yendo, poder → pudiendo',
+ fr:[['I am talking to my mom.','Estoy ','hablar',0,' con mi mamá.'],['You are eating very fast.','Estás ','comer',0,' muy rápido.'],['She is sleeping now.','Ella está ','dormir',0,' ahora.'],['We are asking for help.','Estamos ','pedir',0,' ayuda.'],['You are telling the truth.','Estás ','decir',0,' la verdad.']],
+ q:[['What is the gerund of dormir?','durmiendo','dormiendo','dormindo','duermiendo'],['What is the gerund of leer?','leyendo','leiendo','leendo','leyiendo']]}
+];
+const TSM={};TS.forEach(function(t){TSM[t.id]=t;});
+const PERS=['present','preterite','imperfect','future','conditional','present-perfect','pluperfect','pret-perfect','cond-perfect','fut-perfect','subj-present','subj-imperfect','subj-pres-perfect','subj-pluperfect'];
+const MIXIDS=PERS.concat(['imperative']);
+const ALL=Object.keys(V);
+/*==DATA END==*/
+
+const GC={ind:'#37d7ff',sub:'#ff8c42',imp:'#ff2bbf',np:'#b6f542'};
+const GCS={ind:'rgba(55,215,255,.18)',sub:'rgba(255,140,66,.18)',imp:'rgba(255,43,191,.18)',np:'rgba(182,245,66,.16)'};
+const GN={ind:'Indicative',sub:'Subjunctive',imp:'Imperative',np:'Non-personal'};
+const $=function(s){return document.querySelector(s);};
+const rand=function(a){return a[Math.floor(Math.random()*a.length)];};
+const shuffle=function(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=a[i];a[i]=a[j];a[j]=x;}return a;};
+const esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+function deacc(s){return s.replace(/á/g,'a').replace(/é/g,'e').replace(/í/g,'i').replace(/ó/g,'o').replace(/ú/g,'u').replace(/ü/g,'u');}
+function capS(s){return s.replace(/^([¡¿]*)([a-záéíóúñ])/,function(m,a,b){return a+b.toUpperCase();});}
+function judge(user,ans,tid){
+  const n=function(s){return s.toLowerCase().replace(/[¡!¿?.,]/g,'').replace(/\s+/g,' ').trim();};
+  const u=n(user),a=n(ans);
+  if(!u)return 'empty';
+  const noNo=(tid==='imperative'&&a.indexOf('no ')===0)?a.slice(3):null;
+  if(u===a||(noNo&&u===noNo))return 'ok';
+  if(deacc(u)===deacc(a)||(noNo&&deacc(u)===deacc(noNo)))return 'accent';
+  return 'no';
+}
+
+/* ---------- map ---------- */
+const POS={
+  imperfect:[142,190],preterite:[330,190],present:[600,190],future:[850,190],conditional:[1050,190],
+  pluperfect:[142,330],'pret-perfect':[330,330],'present-perfect':[600,330],'fut-perfect':[850,330],'cond-perfect':[1050,330],
+  'subj-imperfect':[250,545],'subj-present':[600,545],'subj-pluperfect':[250,665],'subj-pres-perfect':[600,665],
+  imperative:[796,620],infinitive:[1034,541],gerund:[1034,619],participle:[1034,697]
+};
+const NW=164,NH=66;
+function phraseOf(t){return t.yo.replace(/^Yo /,'').replace(/^…que yo /,'');}
+function nodeSVG(t){
+  const p=POS[t.id],c=GC[t.g];
+  const nm=t.name.replace(' Subjunctive','');
+  const en=t.yoEn.split(' · ')[0];
+  return '<g transform="translate('+(p[0]-NW/2)+' '+(p[1]-NH/2)+')"><g class="node" role="button" tabindex="0" data-id="'+t.id+'" aria-label="'+esc(t.name)+': open lesson">'+
+    '<rect class="nb" width="'+NW+'" height="'+NH+'" rx="13" style="stroke:'+c+'"/>'+
+    '<text class="nn" x="'+NW/2+'" y="19">'+esc(nm)+'</text>'+
+    '<text class="nph" x="'+NW/2+'" y="40" style="fill:'+c+'">'+esc(phraseOf(t))+'</text>'+
+    '<text class="ne" x="'+NW/2+'" y="56">'+esc(en)+'</text></g></g>';
+}
+function pillSVG(cx,cy,txt,c){
+  const w=Math.round(txt.length*6.3+18);
+  return '<g><rect x="'+(cx-w/2)+'" y="'+(cy-10)+'" width="'+w+'" height="20" rx="10" fill="#0d0026" stroke="'+c+'" stroke-opacity=".75"/><text class="pill-t" x="'+cx+'" y="'+(cy+3.8)+'" fill="'+c+'">'+esc(txt)+'</text></g>';
+}
+function lineSVG(x1,y1,x2,y2,c,m){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="2" marker-end="url(#'+m+')"/>';}
+function zoneSVG(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="22" fill="'+c+'" fill-opacity=".045" stroke="'+c+'" stroke-opacity=".38"/>';}
+function buildMap(){
+  const ci='#37d7ff',cs='#ff8c42',cm='#ff2bbf',cn='#b6f542';
+  const mk=function(id,c){return '<marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="'+c+'"/></marker>';};
+  let s='<defs>'+mk('ar-ind',ci)+mk('ar-sub',cs)+'<linearGradient id="axg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="'+ci+'"/><stop offset=".5" stop-color="'+ci+'" stop-opacity=".12"/><stop offset="1" stop-color="'+ci+'"/></linearGradient></defs>';
+  // zones
+  s+=zoneSVG(24,64,1152,346,ci)+zoneSVG(24,440,664,305,cs)+zoneSVG(700,440,192,305,cm)+zoneSVG(904,440,272,305,cn);
+  s+='<text class="zt" x="48" y="92" fill="'+ci+'">Indicative</text><text class="zd" x="184" y="92">facts and real events</text>';
+  s+='<text class="zt" x="48" y="468" fill="'+cs+'">Subjunctive</text><text class="zd" x="196" y="468">wishes, doubts, emotions · usually after "que"</text>';
+  s+='<text class="zt" x="796" y="468" fill="'+cm+'" text-anchor="middle">Imperative</text><text class="zd" x="796" y="486" text-anchor="middle">commands</text>';
+  s+='<text class="zt" x="1034" y="468" fill="'+cn+'" text-anchor="middle">Non-personal</text><text class="zd" x="1034" y="486" text-anchor="middle">forms with no subject</text>';
+  // time axis
+  s+='<line x1="64" y1="120" x2="1136" y2="120" stroke="url(#axg)" stroke-width="3" stroke-linecap="round"/>'+
+     '<path d="M46,120 L66,110 L66,130 Z" fill="'+ci+'"/><path d="M1154,120 L1134,110 L1134,130 Z" fill="'+ci+'"/>'+
+     '<line x1="600" y1="113" x2="600" y2="127" stroke="'+ci+'" stroke-width="2"/>'+
+     '<text class="ax" x="76" y="110">PAST</text><text class="ax" x="600" y="110" text-anchor="middle">NOW</text><text class="ax" x="1124" y="110" text-anchor="end">FUTURE</text>';
+  // captions and row labels
+  [['imperfect','ongoing past'],['preterite','completed past'],['present','now and habits'],['future','will happen'],['conditional','would happen']].forEach(function(c){
+    s+='<text class="cap" x="'+POS[c[0]][0]+'" y="147">'+c[1]+'</text>';
+  });
+  s+='<text class="rowl" x="48" y="190" transform="rotate(-90 48 190)">SIMPLE</text><text class="rowl" x="48" y="330" transform="rotate(-90 48 330)">PERFECT</text>';
+  s+='<text class="rowl" x="48" y="545" transform="rotate(-90 48 545)">SIMPLE</text><text class="rowl" x="48" y="665" transform="rotate(-90 48 665)">PERFECT</text>';
+  // time spine between simple tenses
+  [[226,248],[404,526],[674,776],[924,976]].forEach(function(a){s+=lineSVG(a[0],190,a[1],190,ci,'ar-ind');});
+  // haber twins (indicative)
+  [['imperfect','pluperfect','había +'],['preterite','pret-perfect','hube +'],['present','present-perfect','he +'],['future','fut-perfect','habré +'],['conditional','cond-perfect','habría +']].forEach(function(r){
+    const a=POS[r[0]],b=POS[r[1]];
+    s+=lineSVG(a[0],a[1]+NH/2,b[0],b[1]-NH/2-1,ci,'ar-ind');
+  });
+  // haber twins (subjunctive)
+  [['subj-imperfect','subj-pluperfect','hubiera +'],['subj-present','subj-pres-perfect','haya +']].forEach(function(r){
+    const a=POS[r[0]],b=POS[r[1]];
+    s+=lineSVG(a[0],a[1]+NH/2,b[0],b[1]-NH/2-1,cs,'ar-sub');
+  });
+  // pills
+  [['imperfect','había +'],['preterite','hube +'],['present','he +'],['future','habré +'],['conditional','habría +']].forEach(function(r){s+=pillSVG(POS[r[0]][0],260,r[1],ci);});
+  s+=pillSVG(250,605,'hubiera +',cs)+pillSVG(600,605,'haya +',cs);
+  // nodes on top
+  TS.forEach(function(t){s+=nodeSVG(t);});
+  return s;
+}
+const LANE_D={ind:'Facts and real events. Every simple tense has a perfect twin built with haber + participle.',sub:'Wishes, doubts, emotions and unreal situations, usually after "que".',imp:'Commands and instructions.',np:'Forms that have no subject: the building blocks of other tenses.'};
+function buildLanes(){
+  let h='';
+  ['ind','sub','imp','np'].forEach(function(g){
+    h+='<div class="lane g-'+g+'"><h3>'+GN[g]+'</h3><p>'+LANE_D[g]+'</p><div class="lgrid">';
+    TS.filter(function(t){return t.g===g;}).forEach(function(t){
+      h+='<div class="lcard" role="button" tabindex="0" data-id="'+t.id+'"><b>'+esc(t.name)+'</b><div class="lp">'+esc(phraseOf(t))+'</div><div class="le">'+esc(t.yoEn.split(' · ')[0])+'</div></div>';
+    });
+    h+='</div></div>';
+  });
+  return h;
+}
+function endsHTML(t){
+  const c=t.card;
+  if(c.t==='e3'||c.t==='e2'){
+    return '<table class="mini"><thead><tr>'+c.cols.map(function(x){return '<th>'+x[0]+'</th>';}).join('')+'</tr></thead><tbody>'+
+      [0,1,2,3,4].map(function(i){return '<tr>'+c.cols.map(function(x){return '<td>-'+x[1][i]+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+  }
+  if(c.t==='add')return '<div class="lbl">'+c.label+'</div><ul class="endl">'+c.arr.map(function(x){return '<li>-'+x+'</li>';}).join('')+'</ul>';
+  if(c.t==='hab')return '<div class="lbl">Helper verb haber, then the past participle:</div><ul class="endl">'+c.arr.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  if(c.t==='imp')return '<table class="mini"><tbody>'+[['tú (+)','habla'],['tú (−)','no hables'],['usted','hable'],['ustedes','hablen']].map(function(r){return '<tr><td class="k">'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table>';
+  return '<table class="mini"><tbody>'+c.rows.map(function(r){return '<tr><td class="k">'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table>';
+}
+function renderChart(){
+  $('#map').innerHTML=buildMap();
+  $('#lanes').innerHTML=buildLanes();
+  fitNodes();
+}
+function fitNodes(){
+  document.querySelectorAll('#map .node text').forEach(function(el){
+    let fs=parseFloat(getComputedStyle(el).fontSize)||12;
+    const max=NW-16;
+    let n=0;
+    while(el.getComputedTextLength()>max&&n<12){fs-=0.5;el.style.fontSize=fs+'px';n++;}
+  });
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.querySelectorAll('#map .node text').forEach(function(e){e.style.fontSize='';});fitNodes();});
+
+/* ---------- modal state ---------- */
+let cur={id:null,mix:false,tab:'learn'};
+let ex={};
+let lastFocus=null;
+const MIXT={id:'mix',g:'imp',name:'Mixed practice',es:'Práctica mixta',per:P5};
+function T(){return cur.mix?MIXT:TSM[cur.id];}
+function openTense(id){cur={id:id,mix:false,tab:'learn'};ex={};openModal();}
+function openMix(){cur={id:'mix',mix:true,tab:'conj'};ex={};openModal();}
+function openModal(){
+  lastFocus=document.activeElement;
+  $('#ov').classList.add('open');document.body.classList.add('noscroll');
+  renderModal();$('#closeB').focus();
+}
+function closeModal(){
+  $('#ov').classList.remove('open');document.body.classList.remove('noscroll');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function step(d){
+  if(cur.mix)return;
+  const i=TS.findIndex(function(t){return t.id===cur.id;});
+  const n=TS[(i+d+TS.length)%TS.length];
+  cur={id:n.id,mix:false,tab:cur.tab};ex={};renderModal();
+  $('#pbody').scrollTop=0;
+}
+function setTab(t){cur.tab=t;ex={};renderModal();$('#pbody').scrollTop=0;}
+function renderModal(){
+  const t=T(),g=t.g;
+  const panel=$('#panel');
+  panel.className='panel g-'+g;
+  $('#phTag').textContent=cur.mix?'Random tenses':GN[g];
+  $('#phName').textContent=t.name;
+  $('#phEs').textContent=t.es;
+  $('#prevB').style.display=$('#nextB').style.display=cur.mix?'none':'';
+  const tabs=[['learn','Learn'],['conj','Conjugate'],['fill','Fill the blank'],['mc','Multiple choice'],['match','Match'],['tr','Translate']];
+  const list=cur.mix?tabs.slice(1):tabs;
+  $('#mtabs').innerHTML=list.map(function(x){return '<button type="button" class="mt'+(cur.tab===x[0]?' on':'')+'" data-tab="'+x[0]+'">'+x[1]+'</button>';}).join('');
+  const body=$('#pbody');
+  if(cur.tab==='learn')body.innerHTML=renderLearn(t);
+  else if(cur.tab==='conj')body.innerHTML=renderConj();
+  else if(cur.tab==='fill')body.innerHTML=renderFill();
+  else if(cur.tab==='mc')body.innerHTML=renderMC();
+  else if(cur.tab==='match')body.innerHTML=renderMatch();
+  else if(cur.tab==='tr')body.innerHTML=renderTr();
+  if(cur.tab==='conj'){const i=$('#cjIn');if(i&&window.innerWidth>640)i.focus();}
+}
+
+/* ---------- learn ---------- */
+function solHTML(f,ans){
+  const full=capS(f[1]+ans+f[4]);const a=f[1].length;
+  return esc(full.slice(0,a))+'<em>'+esc(full.slice(a,a+ans.length))+'</em>'+esc(full.slice(a+ans.length));
+}
+function renderLearn(t){
+  let h='<div class="igrid">';
+  h+='<div class="ibox"><h4>When to use it</h4><p>'+t.when+'</p></div>';
+  h+='<div class="ibox"><h4>Key idea</h4><p>'+t.idea+'</p></div>';
+  h+='<div class="ibox"><h4>How to form it</h4><p>'+t.form+'</p></div>';
+  if(t.tip)h+='<div class="ibox"><h4>Mexican Spanish tip</h4><p>'+t.tip+'</p></div>';
+  h+='</div>';
+  if(t.sig&&t.sig.length)h+='<div class="st">Signal words and triggers</div><div class="chips">'+t.sig.map(function(s){return '<span class="chip">'+esc(s)+'</span>';}).join('')+'</div>';
+  h+='<div class="st">Endings at a glance</div><div class="ends">'+endsHTML(t)+'</div><div class="st">Examples</div>';
+  t.fr.slice(0,3).forEach(function(f){
+    h+='<div class="ex"><div class="ex-es">'+solHTML(f,gen(t.id,f[2],f[3]))+'</div><div class="ex-en">'+esc(f[0])+'</div></div>';
+  });
+  h+='<div class="st">Conjugation</div><div class="tw"><table class="conj"><thead><tr>';
+  if(t.np){
+    const rows={participle:['hablar','comer','vivir','hacer','decir','ver','poner','volver','escribir','abrir'],infinitive:['hablar','comer','vivir','ser','ir','tener','hacer','decir','poder','querer'],gerund:['hablar','comer','vivir','dormir','pedir','decir','venir','ir','poder','ser']}[t.id];
+    h+='<th>Infinitive</th><th>English</th><th>'+t.name+'</th></tr></thead><tbody>';
+    rows.forEach(function(v){h+='<tr><td>'+v+'</td><td style="font-family:var(--font);font-weight:500;color:var(--muted)">'+esc(V[v].en)+'</td><td>'+gen(t.id,v,0)+'</td></tr>';});
+  }else{
+    const ms=['hablar','comer','vivir',t.m4];
+    h+='<th>Person</th>'+ms.map(function(m){return '<th>'+m+'</th>';}).join('')+'</tr></thead><tbody>';
+    t.per.forEach(function(pl,i){h+='<tr><td>'+pl+'</td>'+ms.map(function(m){return '<td>'+gen(t.id,m,i)+'</td>';}).join('')+'</tr>';});
+  }
+  h+='</tbody></table></div>';
+  if(t.irreg)h+='<div class="st">Irregular patterns</div><div class="irreg">'+t.irreg+'</div>';
+  if(t.note)h+='<div class="st">Good to know</div><div class="irreg">'+t.note+'</div>';
+  if(t.extra)h+='<div class="st">Also useful</div>'+t.extra;
+  h+='<div class="btns"><button type="button" class="btn btn-solid" data-go="conj">Start practicing</button></div>';
+  return h;
+}
+
+/* ---------- question generators ---------- */
+function regPool(tid){return tid==='participle'?['hablar','trabajar','comer','vivir']:['hablar','trabajar','comer','vivir','escribir','abrir'];}
+function mkQ(tid,regOnly){
+  const t=TSM[tid];
+  let pool=regOnly?regPool(tid):ALL.slice();
+  if(tid==='imperative')pool=pool.filter(function(v){return v!=='poder'&&v!=='querer';});
+  const vk=rand(pool);const p=Math.floor(Math.random()*t.per.length);
+  return {tid:tid,vk:vk,p:p,ans:gen(tid,vk,p)};
+}
+function pickTid(){return cur.mix?rand(MIXIDS):cur.id;}
+function distract(q){
+  const t=TSM[q.tid],f=F(q.vk),c=[];
+  if(t.np){c.push(f.inf,f.part,f.ger,f.pres[2],f.pret[2],f.pres[0]);}
+  else{
+    const pi=q.tid==='imperative'?[1,1,2,4][q.p]:q.p;
+    PERS.forEach(function(o){if(o!==q.tid)c.push(gen(o,q.vk,pi));});
+    if(q.tid!=='imperative')c.push(gen('imperative',q.vk,[0,0,1,2,3][Math.min(q.p,4)]));
+  }
+  const out=[];
+  shuffle(c).forEach(function(x){if(x!==q.ans&&out.indexOf(x)<0&&out.length<3)out.push(x);});
+  return out;
+}
+function qLabel(q){
+  const t=TSM[q.tid],v=V[q.vk],per=t.per[q.p];
+  return per?('<b>'+esc(t.name)+'</b> of <b>'+v.inf+'</b> for <b>'+esc(per)+'</b>'):('<b>'+esc(t.name.toLowerCase())+'</b> of <b>'+v.inf+'</b> ('+esc(v.en)+')');
+}
+
+/* ---------- conjugate ---------- */
+function renderConj(){
+  if(!ex.cj)ex.cj={q:mkQ(pickTid(),false),right:0,total:0,streak:0,done:false,reg:false};
+  const c=ex.cj,q=c.q,t=TSM[q.tid],v=V[q.vk],per=t.per[q.p];
+  let hint='';
+  if(q.tid==='imperative'&&q.p===1)hint='Write the full negative command, for example: no hables.';
+  else if(/perfect|pluperfect/.test(q.tid))hint='Type both words: the helper verb and the participle.';
+  else if(t.np)hint='Type the form only.';
+  return '<div class="xhead"><span class="score" id="cjScore">'+c.right+' / '+c.total+(c.streak>1?' · streak '+c.streak:'')+'</span><label class="tog"><input type="checkbox" id="cjReg"'+(c.reg?' checked':'')+'> Regular verbs only</label></div>'+
+  '<div class="cj"><div class="cj-tag">'+esc(t.name)+(per?' · <b>'+esc(per)+'</b>':'')+'</div>'+
+  '<div class="cj-verb">'+v.inf+'</div><div class="cj-en">'+esc(v.en)+'</div><div class="cj-hint">'+hint+'</div>'+
+  '<div class="cj-row"><input class="inp" id="cjIn" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type the form"><button class="btn btn-solid" type="button" id="cjGo">Check</button></div>'+
+  '<div class="fb" id="cjFb" aria-live="polite"></div></div>'+
+  '<div class="btns"><button type="button" class="btn btn-ghost" id="cjNext">Next verb</button><button type="button" class="btn btn-ghost" id="cjShow">Show answer</button></div>';
+}
+function cjCheck(){
+  const c=ex.cj;if(!c)return;
+  if(c.done){cjNext();return;}
+  const inp=$('#cjIn'),fb=$('#cjFb');
+  const r=judge(inp.value,c.q.ans,c.q.tid);
+  if(r==='empty'){fb.className='fb no';fb.textContent='Type your answer first.';return;}
+  c.done=true;c.total++;
+  inp.className='inp '+(r==='ok'?'ok':r==='accent'?'ac':'no');
+  if(r==='ok'){c.right++;c.streak++;fb.className='fb ok';fb.textContent='Correct!';}
+  else if(r==='accent'){c.streak=0;fb.className='fb ac';fb.textContent='So close. Mind the accent: '+c.q.ans;}
+  else{c.streak=0;fb.className='fb no';fb.textContent='Not quite. The answer is: '+c.q.ans;}
+  $('#cjScore').textContent=c.right+' / '+c.total+(c.streak>1?' · streak '+c.streak:'');
+  $('#cjGo').textContent='Next';
+}
+function cjNext(){const c=ex.cj;c.q=mkQ(pickTid(),c.reg);c.done=false;renderModal();}
+function cjShow(){
+  const c=ex.cj;if(!c||c.done)return;
+  c.done=true;c.total++;c.streak=0;
+  const fb=$('#cjFb');fb.className='fb no';fb.textContent='The answer is: '+c.q.ans;
+  $('#cjScore').textContent=c.right+' / '+c.total;$('#cjGo').textContent='Next';
+}
+
+/* ---------- fill the blank ---------- */
+function allFrames(){
+  const a=[];
+  TS.forEach(function(t){t.fr.forEach(function(f){a.push({f:f,tid:t.id});});});
+  return a;
+}
+function framesFor(){
+  if(!cur.mix)return TSM[cur.id].fr.map(function(f){return {f:f,tid:cur.id};});
+  return shuffle(allFrames()).slice(0,6);
+}
+function renderFill(){
+  if(!ex.fill)ex.fill={items:framesFor()};
+  const it=ex.fill.items;
+  let h='<div class="xhead"><span class="score" id="flScore"></span><span class="small">Type the verb form that fits. Press Enter in a box to check it.</span></div>';
+  it.forEach(function(o,i){
+    const f=o.f,t=TSM[o.tid];
+    h+='<div class="fq"><div class="fl">'+esc(f[1])+'<input class="inp" id="fl'+i+'" data-i="'+i+'" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"> <span class="v">('+f[2]+')</span>'+esc(f[4])+'</div><div class="fs">'+esc(f[0])+(cur.mix?' · '+esc(t.name):'')+'</div><div class="fa" id="fa'+i+'"></div></div>';
+  });
+  h+='<div class="btns"><button type="button" class="btn btn-solid" id="flCheck">Check answers</button><button type="button" class="btn btn-ghost" id="flShow">Show answers</button><button type="button" class="btn btn-ghost" id="flNew">'+(cur.mix?'New set':'Reset')+'</button></div>';
+  return h;
+}
+function flCheckOne(i,reveal){
+  const o=ex.fill.items[i],ans=gen(o.tid,o.f[2],o.f[3]);
+  const inp=$('#fl'+i),fa=$('#fa'+i);
+  const r=judge(inp.value,ans,o.tid);
+  inp.className='inp '+(r==='ok'?'ok':r==='accent'?'ac':(r==='no'?'no':''));
+  if(r==='ok')fa.textContent='';
+  else if(r==='accent')fa.textContent='Mind the accent: '+ans;
+  else if(reveal||r==='no')fa.textContent=reveal?'Answer: '+ans:'';
+  return r;
+}
+function flCheckAll(){
+  let ok=0;
+  ex.fill.items.forEach(function(o,i){
+    const r=flCheckOne(i,false);if(r==='ok')ok++;
+  });
+  $('#flScore').textContent=ok+' / '+ex.fill.items.length+' correct';
+}
+function flShowAll(){
+  ex.fill.items.forEach(function(o,i){
+    const ans=gen(o.tid,o.f[2],o.f[3]);
+    const inp=$('#fl'+i);inp.value=ans;inp.className='inp ok';$('#fa'+i).textContent='';
+  });
+}
+
+/* ---------- multiple choice ---------- */
+function buildMC(){
+  const items=[];
+  for(let i=0;i<5;i++){
+    const q=mkQ(pickTid(),false);
+    const opts=shuffle([q.ans].concat(distract(q)));
+    items.push({html:'Which is the '+qLabel(q)+'?',opts:opts,ans:opts.indexOf(q.ans),tag:cur.mix?TSM[q.tid].name:''});
+  }
+  if(!cur.mix){
+    TSM[cur.id].q.forEach(function(r){
+      const opts=shuffle(r.slice(1));
+      items.push({html:esc(r[0]),opts:opts,ans:opts.indexOf(r[1]),tag:'Concept'});
+    });
+  }
+  return items;
+}
+function renderMC(){
+  if(!ex.mc)ex.mc={items:buildMC(),right:0,done:0};
+  const m=ex.mc;
+  let h='<div class="xhead"><span class="score" id="mcScore">'+m.right+' / '+m.done+'</span><button type="button" class="btn btn-ghost" id="mcNew">New set</button></div>';
+  m.items.forEach(function(it,i){
+    h+='<div class="mq">'+(it.tag?'<div class="mq-tag">'+esc(it.tag)+'</div>':'')+'<div class="mq-q">'+(i+1)+'. '+it.html+'</div><div class="mopts">'+
+      it.opts.map(function(o,j){return '<button type="button" class="mo" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>';}).join('')+'</div></div>';
+  });
+  return h;
+}
+function pickMC(i,j){
+  const m=ex.mc,it=m.items[i];
+  const btns=document.querySelectorAll('.mo[data-q="'+i+'"]');
+  if(btns[0].disabled)return;
+  btns.forEach(function(b){b.disabled=true;});
+  m.done++;
+  if(j===it.ans){m.right++;btns[j].classList.add('ok');}
+  else{btns[j].classList.add('no');btns[it.ans].classList.add('ok');}
+  $('#mcScore').textContent=m.right+' / '+m.done;
+}
+
+/* ---------- match ---------- */
+function buildMatch(){
+  const pairs=[],usedV={},usedA={};let guard=0;
+  while(pairs.length<5&&guard++<200){
+    const q=mkQ(pickTid(),false);
+    if(usedV[q.vk]||usedA[q.ans])continue;
+    usedV[q.vk]=1;usedA[q.ans]=1;
+    const t=TSM[q.tid],per=t.per[q.p];
+    let l=V[q.vk].inf+(per?' · '+per:'');
+    if(cur.mix)l+=' · '+t.name;
+    pairs.push({l:l,r:q.ans});
+  }
+  return {pairs:pairs,order:shuffle(pairs.map(function(_,i){return i;})),sel:null,done:{},mist:0};
+}
+function renderMatch(){
+  if(!ex.mt)ex.mt=buildMatch();
+  const m=ex.mt,n=Object.keys(m.done).length;
+  let h='<div class="xhead"><span class="score" id="mtScore">'+n+' / '+m.pairs.length+' matched'+(m.mist?' · '+m.mist+' miss'+(m.mist>1?'es':''):'')+'</span><button type="button" class="btn btn-ghost" id="mtNew">New set</button></div>';
+  h+='<div class="small">Pick a verb on the left, then the matching form on the right'+(cur.mix?'':' ('+esc(T().name.toLowerCase())+')')+'.</div><div class="mcols"><div><div class="mh">Verb · person</div>';
+  m.pairs.forEach(function(p,i){
+    const cls=m.done[i]?' done':(m.sel&&m.sel.s==='l'&&m.sel.i===i?' sel':'');
+    h+='<button type="button" class="mchip'+cls+'" data-s="l" data-i="'+i+'">'+esc(p.l)+'</button>';
+  });
+  h+='</div><div><div class="mh">Form</div>';
+  m.order.forEach(function(i){
+    const cls=m.done[i]?' done':(m.sel&&m.sel.s==='r'&&m.sel.i===i?' sel':'');
+    h+='<button type="button" class="mchip'+cls+'" data-s="r" data-i="'+i+'">'+esc(m.pairs[i].r)+'</button>';
+  });
+  h+='</div></div>';
+  if(n===m.pairs.length)h+='<div class="fb ok" style="margin-top:12px">All matched'+(m.mist?' with '+m.mist+' miss'+(m.mist>1?'es':''):' with no misses')+'.</div>';
+  return h;
+}
+function pickMatch(s,i){
+  const m=ex.mt;if(m.done[i])return;
+  if(!m.sel||m.sel.s===s){m.sel={s:s,i:i};renderModal();return;}
+  const li=s==='l'?i:m.sel.i,ri=s==='r'?i:m.sel.i;
+  if(li===ri){m.done[li]=1;m.sel=null;renderModal();}
+  else{
+    m.mist++;
+    const a=document.querySelector('.mchip[data-s="'+s+'"][data-i="'+i+'"]');
+    const b=document.querySelector('.mchip[data-s="'+m.sel.s+'"][data-i="'+m.sel.i+'"]');
+    if(a)a.classList.add('bad');if(b)b.classList.add('bad');
+    m.sel=null;
+    setTimeout(function(){if(ex.mt===m)renderModal();},380);
+  }
+}
+
+/* ---------- translate ---------- */
+function renderTr(){
+  if(!ex.tr)ex.tr={items:framesFor()};
+  let h='<div class="xhead"><span class="small">Translate each sentence into Spanish, then reveal the model answer. Your wording may differ and still be right.</span></div>';
+  ex.tr.items.forEach(function(o,i){
+    const f=o.f,ans=capS(f[1]+gen(o.tid,f[2],f[3])+f[4]);
+    h+='<div class="tq"><div class="tq-p">Translate: <b>'+esc(f[0])+'</b>'+(cur.mix?' <span class="small">· '+esc(TSM[o.tid].name)+'</span>':'')+'</div><textarea class="inp" rows="2" placeholder="Write it in Spanish…"></textarea><div class="btns" style="margin-top:8px"><button type="button" class="btn btn-ghost" data-rev="'+i+'">Show answer</button></div><div class="ans" id="ta'+i+'">'+esc(ans)+'</div></div>';
+  });
+  if(cur.mix)h+='<div class="btns"><button type="button" class="btn btn-ghost" id="trNew">New set</button></div>';
+  return h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  const card=e.target.closest('.node,.lcard');
+  if(card&&!$('#ov').classList.contains('open')){openTense(card.dataset.id);return;}
+  const tab=e.target.closest('.mt');if(tab){setTab(tab.dataset.tab);return;}
+  const go=e.target.closest('[data-go]');if(go){setTab(go.dataset.go);return;}
+  if(e.target===$('#ov')){closeModal();return;}
+  const id=e.target.id;
+  if(id==='mixBtn')openMix();
+  else if(id==='closeB')closeModal();
+  else if(id==='prevB')step(-1);
+  else if(id==='nextB')step(1);
+  else if(id==='cjGo')cjCheck();
+  else if(id==='cjNext')cjNext();
+  else if(id==='cjShow')cjShow();
+  else if(id==='flCheck')flCheckAll();
+  else if(id==='flShow')flShowAll();
+  else if(id==='flNew'){ex.fill=null;renderModal();}
+  else if(id==='mcNew'){ex.mc=null;renderModal();}
+  else if(id==='mtNew'){ex.mt=null;renderModal();}
+  else if(id==='trNew'){ex.tr=null;renderModal();}
+  const mo=e.target.closest('.mo');if(mo){pickMC(+mo.dataset.q,+mo.dataset.o);return;}
+  const mc=e.target.closest('.mchip');if(mc&&!mc.classList.contains('done')){pickMatch(mc.dataset.s,+mc.dataset.i);return;}
+  const rev=e.target.closest('[data-rev]');
+  if(rev){const a=$('#ta'+rev.dataset.rev);a.classList.toggle('show');rev.textContent=a.classList.contains('show')?'Hide answer':'Show answer';}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='cjReg'&&ex.cj){ex.cj.reg=e.target.checked;ex.cj.q=mkQ(pickTid(),ex.cj.reg);ex.cj.done=false;renderModal();}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&$('#ov').classList.contains('open')){closeModal();return;}
+  if(e.key==='Enter'||e.key===' '){
+    const card=e.target.closest&&e.target.closest('.node,.lcard');
+    if(card&&!$('#ov').classList.contains('open')){e.preventDefault();openTense(card.dataset.id);return;}
+  }
+  if(e.key==='Enter'){
+    if(e.target.id==='cjIn'){e.preventDefault();cjCheck();}
+    else if(e.target.classList&&e.target.classList.contains('inp')&&e.target.id&&e.target.id.indexOf('fl')===0&&ex.fill){
+      e.preventDefault();const i=+e.target.dataset.i;flCheckOne(i,true);
+      const nx=$('#fl'+(i+1));if(nx)nx.focus();
+    }
+  }
+});
+renderChart();
+</script>
+</body>
+</html>
